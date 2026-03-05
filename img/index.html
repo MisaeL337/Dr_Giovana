@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Giovana Kruth · Fisioterapia & Performance · Studio GK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="img/" href="img/68d4b9d8-d861-4ebe-bf67-ec3354d50140.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+
+    /* ─── TOKENS ─────────────────────────────────────── */
+    :root {
+      --off-white:    #F7F5F2;
+      --ice:          #EDECEA;
+      --ice-dark:     #E3E1DE;
+      --navy:         #1E3251;
+      --navy-deep:    #0F1E35;
+      --navy-mid:     #2C4470;
+      --steel:        #4A6380;
+      --copper:       #B08B6E;
+      --copper-lt:    #C9A98A;
+      --champagne:    #D4B896;
+      --champagne-lt: #E8D5BC;
+      --text-main:    #2A2A2A;
+      --text-sub:     #5C5C5C;
+      --text-mute:    #8A8A8A;
+      --white:        #FFFFFF;
+      --r:            12px;
+      --r-pill:       60px;
+      --shadow-sm:    0 2px 12px rgba(30,50,81,.07);
+      --shadow-md:    0 6px 32px rgba(30,50,81,.11);
+      --shadow-lg:    0 16px 56px rgba(30,50,81,.14);
+      --transition:   .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─── RESET ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ─── UTILITY ─────────────────────────────────────── */
+    .container {
+      width: min(100%, 520px);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+    .section { padding-block: 72px; }
+
+    .divider {
+      display: block;
+      width: 48px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--copper), var(--copper-lt));
+      margin: 20px auto;
+      border-radius: 2px;
+    }
+
+    /* ─── FADE-IN ANIMATIONS ──────────────────────────── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    [data-reveal].visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════ */
+
+    /*
+      Estratégia de camadas (de trás para frente):
+        z-index 0  → .hero (contexto)
+        z-index 1  → .hero-bg (foto perfil-bg.jpg — marca d'água)
+        z-index 2  → .hero-overlay (gradiente escurecedor sobre a foto)
+        z-index 3  → todo o conteúdo (.hero-content)
+    */
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      /* Cor base caso a imagem ainda não carregue */
+      background-color: var(--navy-deep);
+    }
+
+    /* Camada 1 — foto de fundo (marca d'água) */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+
+      background-image: url('../fisiogi/img/fundo.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+
+      /* Marca d'água: dessatura e suaviza a foto */
+      opacity: 0.13;
+      filter: grayscale(100%) contrast(1.05) brightness(1.1);
+    }
+
+    /* Camada 2 — gradiente radial sobre a foto */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        /* escurece as bordas, preserva leveza no centro */
+        radial-gradient(
+          ellipse 100% 90% at 50% 50%,
+          rgba(15, 30, 53, 0.45) 0%,
+          rgba(10, 20, 34, 0.75) 55%,
+          rgba(8,  16, 28, 0.96) 100%
+        );
+      pointer-events: none;
+    }
+
+    /* Camada 3 — conteúdo (sempre na frente) */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 520px);
+      padding: 80px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Studio label ─────────────────────────────────── */
+    .studio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 400;
+      margin-bottom: 32px;
+      opacity: .85;
+    }
+    .studio-label .dot {
+      width: 4px; height: 4px;
+      background: var(--champagne);
+      border-radius: 50%;
+      display: inline-block;
+      opacity: .7;
+    }
+
+    /* ── Avatar ───────────────────────────────────────── */
+    .avatar-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 28px;
+    }
+
+    /* Anel rotativo champanhe */
+    .avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        transparent  0deg,
+        var(--champagne)    60deg,
+        var(--champagne-lt) 120deg,
+        transparent 180deg,
+        var(--champagne)    240deg,
+        var(--champagne-lt) 300deg,
+        transparent 360deg
+      );
+      animation: spin 10s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Separador branco fino entre o anel e a foto */
+    .avatar-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+    }
+
+    .avatar-wrap img {
+      position: relative;
+      z-index: 1;          /* foto acima do ::after */
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* ── Nome ─────────────────────────────────────────── */
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 6.5vw, 34px);
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: .04em;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .hero-role {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 300;
+      opacity: .8;
+      margin-bottom: 24px;
+    }
+
+    /* ── Linha divisória dourada ──────────────────────── */
+    .hero-rule {
+      display: block;
+      width: 64px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+      margin: 0 auto 26px;
+      opacity: .5;
+    }
+
+    /* ── Headline Playfair ────────────────────────────── */
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 6vw, 30px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      max-width: 360px;
+      margin: 0 auto 0;
+      letter-spacing: .01em;
+
+      /* Gradiente champanhe → branco → dourado */
+      background: linear-gradient(
+        160deg,
+        var(--champagne-lt) 0%,
+        #ffffff            40%,
+        var(--champagne)   100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Scroll indicator ─────────────────────────────── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      opacity: .3;
+      animation: float 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+    .scroll-hint span {
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+    .scroll-hint svg {
+      width: 15px; height: 15px;
+      stroke: var(--champagne);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SEÇÃO SOBRE
+    ═══════════════════════════════════════════════════ */
+    .about { background: var(--ice); }
+    .about-inner { display: grid; gap: 32px; }
+
+    .about-photo {
+      width: 100%;
+      max-width: 300px;
+      margin-inline: auto;
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .about-photo img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .about-photo::after {
+      content: '';
+      position: absolute;
+      bottom: 16px; right: 16px;
+      width: 32px; height: 32px;
+      border-bottom: 2px solid var(--copper);
+      border-right:  2px solid var(--copper);
+      border-radius: 0 0 4px 0;
+    }
+
+    .about-text-wrap { text-align: center; }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      font-weight: 500;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 6.5vw, 34px);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-top: 8px;
+    }
+    .about-body {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-top: 16px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       SERVIÇOS
+    ═══════════════════════════════════════════════════ */
+    .services { background: var(--off-white); text-align: center; }
+    .services-grid { display: grid; gap: 16px; margin-top: 40px; }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--ice-dark);
+      border-radius: var(--r);
+      padding: 28px 24px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--copper-lt);
+    }
+    .service-icon {
+      flex-shrink: 0;
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, #EEE9E4, var(--ice));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-top: 6px;
+      line-height: 1.65;
+    }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .service-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      color: var(--copper);
+      background: rgba(176,139,110,.1);
+      border: 1px solid rgba(176,139,110,.2);
+      border-radius: 30px;
+      padding: 3px 10px;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       DEPOIMENTOS — CARROSSEL HORIZONTAL
+    ═══════════════════════════════════════════════════ */
+    .testimonials { background: var(--ice); text-align: center; }
+    .testi-carousel-wrap { position: relative; margin-top: 40px; overflow: hidden; }
+
+    .testi-track {
+      display: flex;
+      gap: 16px;
+      transition: transform .45s cubic-bezier(.4,0,.2,1);
+      will-change: transform;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 26px 22px 22px;
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      border-left: 3px solid var(--copper);
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+    .testi-quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      color: var(--copper-lt);
+      line-height: .6;
+      margin-bottom: 14px;
+    }
+    .testi-text {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      line-height: 1.75;
+      font-style: italic;
+    }
+    .testi-author {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--navy-mid);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: 14px;
+    }
+    .stars { color: var(--copper); font-size: 13px; margin-top: 6px; letter-spacing: 2px; }
+
+    .testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+    .testi-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--ice-dark);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      padding: 0;
+    }
+    .testi-dot.active { background: var(--copper); transform: scale(1.3); }
+
+    .testi-nav { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+    .testi-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ice-dark);
+      background: var(--white);
+      color: var(--steel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .testi-btn:hover { border-color: var(--copper); color: var(--copper); transform: scale(1.08); }
+    .testi-btn svg { width: 16px; height: 16px; }
+
+    /* ═══════════════════════════════════════════════════
+       CTA PRINCIPAL
+    ═══════════════════════════════════════════════════ */
+    .cta-section {
+      background: var(--navy);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(176,139,110,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(176,139,110,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-eyebrow {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 500;
+      position: relative; z-index: 1;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 7vw, 34px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.3;
+      margin-top: 10px;
+      position: relative; z-index: 1;
+    }
+    .cta-title em { font-style: italic; color: var(--champagne); }
+    .cta-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      margin-top: 12px;
+      position: relative; z-index: 1;
+    }
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 500;
+      padding: 18px 36px;
+      border-radius: var(--r-pill);
+      margin-top: 32px;
+      box-shadow: 0 8px 32px rgba(37,211,102,.35);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+      position: relative; z-index: 1;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 40px rgba(37,211,102,.45);
+      background: #1ebe5a;
+    }
+    .btn-whatsapp:active { transform: scale(.98); }
+    .btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .cta-micro {
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+      margin-top: 12px;
+      position: relative; z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       LOCALIZAÇÃO
+    ═══════════════════════════════════════════════════ */
+    .location-section { background: var(--off-white); padding-block: 64px; text-align: center; }
+    .location-card {
+      background: var(--white);
+      border: 1px solid var(--ice-dark);
+      border-radius: var(--r);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .location-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--copper), var(--champagne), var(--navy));
+    }
+    .location-icon-wrap {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .location-icon-wrap svg { width: 26px; height: 26px; }
+    .location-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .location-address { font-size: 14px; color: var(--text-sub); margin-top: 6px; line-height: 1.6; }
+    .location-hours {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--copper);
+      font-weight: 500;
+      margin-top: 12px;
+      background: rgba(176,139,110,.08);
+      padding: 5px 12px;
+      border-radius: 30px;
+    }
+    .location-hours svg { width: 13px; height: 13px; }
+    .btn-maps {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 12px 24px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--transition), color var(--transition), transform var(--transition);
+    }
+    .btn-maps:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+    .btn-maps svg { width: 16px; height: 16px; }
+
+    /* ═══════════════════════════════════════════════════
+       SOCIAL BAR
+    ═══════════════════════════════════════════════════ */
+    .social-bar { background: var(--ice); padding-block: 48px; text-align: center; }
+    .social-label {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-mute);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    .social-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 20px;
+      background: var(--white);
+      border: 1px solid var(--ice-dark);
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      color: var(--steel);
+      font-weight: 400;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .social-link:hover {
+      border-color: var(--copper-lt);
+      color: var(--copper);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .social-icon-wrap {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--copper), var(--copper-lt));
+      flex-shrink: 0;
+    }
+    .social-icon-wrap svg { width: 14px; height: 14px; fill: white; }
+
+    /* ═══════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════ */
+    footer { background: var(--navy); padding-block: 40px 28px; text-align: center; }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: .05em;
+    }
+    .footer-logo span { color: var(--champagne); }
+    .footer-divider { width: 32px; height: 1px; background: var(--copper); margin: 18px auto; opacity: .4; }
+    .footer-info { font-size: 12px; color: rgba(255,255,255,.4); line-height: 2; }
+    .footer-info strong { color: rgba(255,255,255,.65); font-weight: 500; }
+    .footer-copyright {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,.25);
+      margin-top: 16px;
+    }
+    .footer-copyright a {
+      color: rgba(255,255,255,.4);
+      transition: color .2s;
+    }
+    .footer-copyright a:hover { color: var(--champagne); }
+
+    /* ─── SCROLLBAR ───────────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--ice); }
+    ::-webkit-scrollbar-thumb { background: var(--copper-lt); border-radius: 4px; }
+
+  </style>
+
+</head>
+<body>
+
+
+  <!-- ═══════════════════════════ HERO ════════════════════════════ -->
+  <section class="hero">
+
+    <!-- Camada 1: foto de fundo marca d'água -->
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <!-- Camada 2: gradiente escurecedor -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Camada 3: todo o conteúdo visível -->
+    <div class="hero-content">
+
+      <div class="studio-label" data-reveal>
+        <span class="dot"></span> Studio GK <span class="dot"></span>
+      </div>
+
+      <div class="avatar-wrap" data-reveal>
+        <img src="img/68d4b9d8-d861-4ebe-bf67-ec3354d50140.jpg" alt="Dra. Giovana Kruth" />
+      </div>
+
+      <h1 class="hero-name" data-reveal>Dra. Giovana Kruth</h1>
+      <p class="hero-role" data-reveal>Fisioterapeuta · Performance &amp; Reabilitação</p>
+
+      <span class="hero-rule" data-reveal></span>
+
+      <p class="hero-headline" data-reveal>
+        Recupere sua mobilidade.<br>Potencialize seus resultados.
+      </p>
+
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint" aria-hidden="true">
+      <span>scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════ SOBRE ════════════════════════════ -->
+  <section class="about section">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-photo" data-reveal>
+          <img src="img/{72F61CF5-4484-4444-8C77-73E9FB388028}.png" alt="Dra. Giovana Kruth no Studio GK" />
+        </div>
+
+        <div class="about-text-wrap" data-reveal>
+          <p class="section-label">Sobre mim</p>
+          <h2 class="section-title">Cuidado especializado,<br>resultados reais.</h2>
+          <span class="divider"></span>
+          <p class="about-body">
+            Com paixão pela biomecânica e pelo bem-estar, dedico-me a ajudar meus pacientes a alcançar seus objetivos físicos, seja na reabilitação de lesões ou no aprimoramento da performance através da fisioterapia especializada.
+          </p>
+          <p class="about-body" style="margin-top:12px;">
+            Sua jornada para um corpo mais forte e sem dor começa aqui.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════ SERVIÇOS ═════════════════════════ -->
+  <section class="services section">
+    <div class="container">
+      <p class="section-label" data-reveal>O que ofereço</p>
+      <h2 class="section-title" data-reveal>Serviços</h2>
+      <span class="divider" data-reveal></span>
+
+      <div class="services-grid">
+
+        <div class="service-card" data-reveal>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 6.375a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0Z"/>
+              <path d="M1.5 19.125a7.125 7.125 0 0 1 14.25 0v.003l-.001.119a.75.75 0 0 1-.363.63 13.067 13.067 0 0 1-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 0 1-.364-.63l-.001-.122Z"/>
+              <path d="M17.25 6.375a3.375 3.375 0 1 1 6.75 0 3.375 3.375 0 0 1-6.75 0Z"/>
+              <path d="M19.5 19.128l-.001.144a2.25 2.25 0 0 1-.233.96 10.088 10.088 0 0 0 5.06-1.01.75.75 0 0 0 .42-.643 4.875 4.875 0 0 0-6.957-4.611 8.586 8.586 0 0 1 1.71 5.157v.003Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="service-name">Liberação Miofascial</p>
+            <p class="service-desc">Técnica especializada que alivia tensões profundas, melhora a circulação e restaura a mobilidade dos tecidos moles.</p>
+            <div class="service-tags">
+              <span class="service-tag">Mobilização Neural</span>
+              <span class="service-tag">Ventosa Terapêutica</span>
+              <span class="service-tag">Liberação Instrumental</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card" data-reveal>
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+              <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+            </svg>
+          </div>
+          <div>
+            <p class="service-name">Reabilitação Fisioterapêutica</p>
+            <p class="service-desc">Protocolo individualizado para recuperação de lesões, dores crônicas e reequilíbrio funcional do corpo.</p>
+            <div class="service-tags">
+              <span class="service-tag">Lesões Ortopédicas</span>
+              <span class="service-tag">Dor Crônica</span>
+              <span class="service-tag">Pós-operatório</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════ DEPOIMENTOS ══════════════════════ -->
+  <section class="testimonials section">
+    <div class="container">
+      <p class="section-label" data-reveal>O que dizem</p>
+      <h2 class="section-title" data-reveal>Depoimentos</h2>
+      <span class="divider" data-reveal></span>
+
+      <div class="testi-carousel-wrap" data-reveal>
+        <div class="testi-track" id="testiTrack">
+
+          <div class="testi-card">
+            <div class="testi-quote-mark">&ldquo;</div>
+            <p class="testi-text">Parece que um caminhão passou nas costas, mas estou me sentindo muito mais leve e sem dor nenhuma. Treinei peito hoje com <strong>zero dor no ombro</strong>, algo que nunca tinha acontecido!</p>
+            <p class="testi-author">Paciente · Performance</p>
+            <div class="stars">★★★★★</div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-quote-mark">&ldquo;</div>
+            <p class="testi-text">Dormi que nem uma princesa! A sensação é que agora <strong>consigo sentir todo o meu corpo na cama</strong>. Antes parecia que eu estava em uma cama de pregos. Você caiu do céu!</p>
+            <p class="testi-author">Paciente · Reabilitação</p>
+            <div class="stars">★★★★★</div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-quote-mark">&ldquo;</div>
+            <p class="testi-text">Estava todo travado e já vi muita melhora na <strong>mobilidade dos ombros</strong> e meu trapézio não está mais doendo. Minha postura está melhorando demais!</p>
+            <p class="testi-author">Paciente · Mobilidade</p>
+            <div class="stars">★★★★★</div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-quote-mark">&ldquo;</div>
+            <p class="testi-text">Alcançando meu <strong>maior nível de performance</strong> graças à sua liberação miofascial. Você é a melhor!</p>
+            <p class="testi-author">Paciente · Alto Rendimento</p>
+            <div class="stars">★★★★★</div>
+          </div>
+
+        </div>
+
+        <div class="testi-dots" id="testiDots">
+          <button class="testi-dot active" data-idx="0"></button>
+          <button class="testi-dot" data-idx="1"></button>
+          <button class="testi-dot" data-idx="2"></button>
+          <button class="testi-dot" data-idx="3"></button>
+        </div>
+
+        <div class="testi-nav">
+          <button class="testi-btn" id="testiPrev" aria-label="Anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button class="testi-btn" id="testiNext" aria-label="Próximo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════ CTA ══════════════════════════════ -->
+  <section class="cta-section section">
+    <div class="container">
+      <p class="cta-eyebrow" data-reveal>Pronto para começar?</p>
+      <h2 class="cta-title" data-reveal>
+        Seu corpo merece<br><em>cuidado especializado.</em>
+      </h2>
+      <p class="cta-sub" data-reveal>Atendimento personalizado · Studio GK · Ipiranga, SP</p>
+      <div data-reveal>
+        <!-- ✅ Substitua o número pelo WhatsApp real da Dra. Giovana -->
+         <a href="https://wa.me/5511985649831?text=Olá%20Dra.%20Giovana!%20Gostaria%20de%20agendar%20uma%20consulta." class="btn-whatsapp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+          </svg>
+          Agendar via WhatsApp
+        </a>
+        <p class="cta-micro">Resposta rápida em horário comercial · Seg–Sex 8h–18h</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════ LOCALIZAÇÃO ══════════════════════ -->
+  <section class="location-section">
+    <div class="container">
+      <p class="section-label" data-reveal>Onde estamos</p>
+      <h2 class="section-title" data-reveal>Localização</h2>
+      <span class="divider" data-reveal></span>
+
+      <div class="location-card" data-reveal>
+        <div class="location-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <p class="location-name">Studio GK</p>
+        <p class="location-address">
+          Ipiranga, São Paulo – SP<br>
+          <span style="font-size:12px; color:var(--text-mute);"></span>
+        </p>
+        <div style="margin-top:12px;">
+          <span class="location-hours">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            Seg–Sex · 8h às 18h
+          </span>
+        </div>
+        <div>
+          <a href="https://www.google.com/maps?q=Point+Da+Malha%C3%A7%C3%A3o+-+R.+Bom+Pastor,+136+-+Ipiranga,+S%C3%A3o+Paulo+-+SP,+04203-000&ftid=0x94ce5be1e16c8f2f:0x4578c3d6ac47f277&entry=gps&lucs=,94224825,94227247,94227248,94231188,47071704,47069508,94218641,94203019,47084304,94208458,94208447&g_ep=CAISEjI1LjE1LjAuNzQ0OTgzNDA2MBgAIIgnKmMsOTQyMjQ4MjUsOTQyMjcyNDcsOTQyMjcyNDgsOTQyMzExODgsNDcwNzE3MDQsNDcwNjk1MDgsOTQyMTg2NDEsOTQyMDMwMTksNDcwODQzMDQsOTQyMDg0NTgsOTQyMDg0NDdCAkJS&skid=29671738-7d10-40e9-a05b-ef6d470cde30&g_st=com.google.maps.preview.copy" target="_blank" rel="noopener" class="btn-maps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            Ver no Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════ SOCIAL ═══════════════════════════ -->
+  <section class="social-bar">
+    <div class="container">
+      <p class="social-label" data-reveal>Siga e conecte-se</p>
+      <div class="social-links" data-reveal>
+
+        <a href="https://www.instagram.com/giovanakruthfisio/" class="social-link" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </span>
+          @giovanakruthfisio
+        </a>
+
+        <a href="https://wa.me/5511985649831" class="social-link" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </span>
+          WhatsApp
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">Giovana <span>Kruth</span></div>
+      <div class="footer-divider"></div>
+      <div class="footer-info">
+        <p>CREFITO-3 / 428474-F</p>
+        <p>Studio GK · Ipiranga, SP</p>
+      </div>
+      <span class="footer-copyright">© 2025 Giovana Kruth · Todos os direitos reservados</span>
+      <span class="footer-copyright" style="margin-top:6px;">
+        Desenvolvido por <a href="https://kadosh-tech.vercel.app/" target="_blank" rel="noopener">Kadosh Tech</a>
+      </span>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════ SCRIPTS ══════════════════════════ -->
+  <script>
+
+    /* ── Scroll reveal ──────────────────────────────────── */
+    const reveals = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 90);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .1 });
+    reveals.forEach(el => io.observe(el));
+
+    /* Stagger hero ao carregar */
+    document.querySelectorAll('.hero-content [data-reveal]').forEach((el, i) => {
+      el.style.transitionDelay = `${i * .13}s`;
+      setTimeout(() => el.classList.add('visible'), i * 130 + 120);
+    });
+
+    /* Stagger cards de serviços */
+    document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * .1}s`;
+    });
+
+    /* ── Carrossel de depoimentos ───────────────────────── */
+    const track  = document.getElementById('testiTrack');
+    const dots   = document.querySelectorAll('.testi-dot');
+    const cards  = document.querySelectorAll('.testi-card');
+    let current  = 0;
+    let autoTimer;
+
+    function goTo(idx) {
+      current = (idx + cards.length) % cards.length;
+      track.style.transform = `translateX(calc(-${current * 100}% - ${current * 16}px))`;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[current].classList.add('active');
+    }
+
+    function startAuto() {
+      autoTimer = setInterval(() => goTo(current + 1), 4800);
+    }
+    function stopAuto() { clearInterval(autoTimer); }
+
+    document.getElementById('testiNext')
+      .addEventListener('click', () => { stopAuto(); goTo(current + 1); startAuto(); });
+    document.getElementById('testiPrev')
+      .addEventListener('click', () => { stopAuto(); goTo(current - 1); startAuto(); });
+
+    dots.forEach(dot =>
+      dot.addEventListener('click', () => {
+        stopAuto();
+        goTo(+dot.dataset.idx);
+        startAuto();
+      })
+    );
+
+    /* Swipe touch */
+    let startX = 0;
+    track.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+      stopAuto();
+    }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+      startAuto();
+    });
+
+    startAuto();
+
+  </script>
+
+</body>
+</html>
